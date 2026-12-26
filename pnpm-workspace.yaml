@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - "@prisma/client"
+  - "@prisma/engines"
+  - argon2
+  - esbuild
+  - prisma
+  - sharp
+  - unrs-resolver
+# Security patches for packages pulled in by the Prisma command-line tool.
+overrides:
+  effect: ^3.22.1
+  mysql2: ^3.25.0

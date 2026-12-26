@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource/hind-siliguri/400.css";
+@import "@fontsource/hind-siliguri/500.css";
+@import "@fontsource/hind-siliguri/600.css";
+
+@theme {
+  --color-ink: #1b2350;
+  --color-indigo: #2a3a8c;
+  --color-indigo-deep: #1f2c6e;
+  --color-red: #c8202f;
+  --color-green: #1a6b47;
+  --color-yellow: #f7c948;
+  --color-wash: #eef1fa;
+  --color-line: #cdd4ea;
+  --color-soft: #57608a;
+
+  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+  --font-display: "Anek Latin Variable", "Hind Siliguri", sans-serif;
+  --radius: 3px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex] {
+    &:focus-visible {
+      outline: 3px solid var(--color-yellow);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--color-ink);
+    }
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-8;
+  }
+  .link {
+    @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-indigo;
+  }
+  /* Gamcha: the red, green and indigo check of everyday Bengali cotton. Bands cross like warp and weft. */
+  .gamcha {
+    --s: 132px;
+    background-color: #fff;
+    background-image:
+      linear-gradient(90deg, rgb(200 32 47 / 0.86) 0 34%, transparent 34% 48%, rgb(42 58 140 / 0.85) 48% 54%, transparent 54% 86%, rgb(26 107 71 / 0.8) 86% 91%, transparent 91%),
+      linear-gradient(rgb(200 32 47 / 0.55) 0 34%, transparent 34% 48%, rgb(42 58 140 / 0.6) 48% 54%, transparent 54% 86%, rgb(26 107 71 / 0.55) 86% 91%, transparent 91%);
+    background-size: var(--s) var(--s);
+  }
+  /* The woven edge of the cloth, used once at the top of every page. */
+  .selvedge {
+    --s: 28px;
+    height: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

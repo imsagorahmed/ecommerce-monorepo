@@ -1,0 +1,19 @@
+# In Netlify set "Package directory" to apps/web and leave "Base directory" empty.
+[build]
+  # Builds everything, then updates the tables and does first-time setup. Safe to repeat on every deploy.
+  command = "pnpm turbo build --filter=@repo/web && pnpm db:deploy && pnpm db:seed"
+  publish = "apps/web/.next"
+
+[build.environment]
+  NODE_VERSION = "26"
+  # Netlify's Next.js runtime needs a flat node_modules when pnpm is used.
+  PNPM_FLAGS = "--shamefully-hoist"
+
+# Previews of unfinished work must never touch the live database.
+[context.deploy-preview]
+  command = "pnpm turbo build --filter=@repo/web"
+[context.branch-deploy]
+  command = "pnpm turbo build --filter=@repo/web"
+
+[functions]
+  node_bundler = "nft"
