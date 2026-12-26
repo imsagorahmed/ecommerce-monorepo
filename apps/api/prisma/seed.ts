@@ -174,4 +174,4 @@ await seedCatalog();
 if (!isProd) await seedDemoActivity();
 await clearCatalogCache();
 await db.$disconnect();
-await redis.quit();
+await redis?.quit();

@@ -74,7 +74,7 @@ export function createApp() {
   app.get("/health", (_req, res) => void res.json({ status: "ok" }));
   app.get("/health/ready", async (_req, res) => {
     const check = (p: Promise<unknown>) => p.then(() => "ok", () => "down");
-    const [database, cache] = await Promise.all([check(db.$queryRaw`SELECT 1`), check(redis.ping())]);
+    const [database, cache] = await Promise.all([check(db.$queryRaw`SELECT 1`), redis ? check(redis.ping()) : "not set up"]);
     res.status(database === "ok" ? 200 : 503).json({ database, cache });
   });
 

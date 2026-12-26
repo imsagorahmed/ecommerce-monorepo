@@ -41,11 +41,11 @@ describe("catalog", () => {
     expect(JSON.stringify(r.body)).not.toContain("874");
   });
 
-  it("keeps serving when the cache is unreachable", async () => {
+  it.skipIf(!redis)("keeps serving when the cache is unreachable", async () => {
     await makeProduct({ name: "Lamp" });
-    redis.disconnect();
+    redis!.disconnect();
     expect(names(await guest.get("/products"))).toEqual(["Lamp"]);
-    await redis.connect();
+    await redis!.connect();
   });
 });
 

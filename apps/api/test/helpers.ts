@@ -1,11 +1,13 @@
 import { randomUUID } from "node:crypto";
 import type { Role } from "@repo/shared";
+import { ipKeyGenerator } from "express-rate-limit";
 import request, { type Response } from "supertest";
 import { afterAll, beforeEach } from "vitest";
 import { createApp } from "../src/app.js";
 import { hashPassword } from "../src/lib/crypto.js";
 import { db } from "../src/lib/db.js";
 import { testOutbox } from "../src/lib/mailer.js";
+import { limits } from "../src/lib/rate-limit.js";
 import { redis } from "../src/lib/redis.js";
 
 export { db, redis, testOutbox };
@@ -17,12 +19,14 @@ const passwordHash = hashPassword(PASSWORD);
 
 beforeEach(async () => {
   await db.$executeRaw`TRUNCATE "User", "Category", "Coupon", "Order", "AuditLog", "LoginThrottle" CASCADE`;
-  await redis.flushdb();
+  await redis?.flushdb();
+  // Without Redis the counters live in memory, so clear them by address.
+  if (!redis) for (const l of Object.values(limits)) for (const ip of ["127.0.0.1", "::ffff:127.0.0.1", "::1"]) l.resetKey(ipKeyGenerator(ip));
   testOutbox.length = 0;
 });
 afterAll(async () => {
   await db.$disconnect();
-  await redis.quit();
+  await redis?.quit();
 });
 
 export const makeUser = async (over: { email?: string; role?: Role; verified?: boolean; name?: string } = {}) =>

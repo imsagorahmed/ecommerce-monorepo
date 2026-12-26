@@ -10,7 +10,8 @@ const schema = z
     LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
     DATABASE_URL: z.string().min(1),
     DATABASE_POOL_MAX: z.coerce.number().int().min(1).default(10),
-    REDIS_URL: z.string().min(1),
+    /** Without it nothing is cached and request limits are counted per server, not across all of them. */
+    REDIS_URL: z.string().min(1).optional(),
     /** Public address of the website, used in emails. */
     WEB_URL: z.url().transform((u) => u.replace(/\/$/, "")),
     /** Comma-separated extra origins allowed to call the API from a browser. */

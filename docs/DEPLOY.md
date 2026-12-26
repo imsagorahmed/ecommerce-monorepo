@@ -15,7 +15,9 @@ Netlify runs free projects in Ohio, USA. **Put the database and Redis there too.
 
 Create a project in **AWS US East 2 (Ohio)**. Press **Connect**, keep **Connection pooling** on, and copy the address: `DATABASE_URL`.
 
-## 2. Redis: Upstash
+## 2. Redis: Upstash (can wait)
+
+The shop runs without Redis: pages aren't cached and request limits are counted per server. Add it before real customers arrive.
 
 Create a Redis database in the US East region nearest Ohio. Copy the address starting with `rediss://` (two s's): `REDIS_URL`.
 
@@ -45,8 +47,8 @@ git push -u origin main
    | `SITE_URL` | `https://YOUR-NAME.netlify.app` |
    | `CLIENT_IP_HEADER` | `x-nf-client-connection-ip` |
    | `DATABASE_URL` | the pooled address from step 1 |
-   | `REDIS_URL` | from step 2 |
-   | `APP_SECRET` | at least 40 random letters and numbers. Keep it private; changing it signs everyone out |
+   | `REDIS_URL` | from step 2, if you did it |
+   | `APP_SECRET` | optional: 40 random letters and numbers. Without it, secrets are derived from the database password |
    | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | your admin sign-in. At least 10 characters with upper case, lower case and a number |
 
 5. Deploy. The first deploy creates the tables, your admin account and the sample products.

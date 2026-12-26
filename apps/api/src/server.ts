@@ -23,7 +23,7 @@ function shutdown(reason: string, code = 0) {
   clearInterval(timer);
   setTimeout(() => process.exit(1), 10_000).unref();
   server.close(async () => {
-    await Promise.allSettled([db.$disconnect(), redis.quit()]);
+    await Promise.allSettled([db.$disconnect(), redis?.quit()]);
     process.exit(code);
   });
 }

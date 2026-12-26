@@ -31,9 +31,11 @@ function limiter(name: string, max: number, minutes: number) {
     keyGenerator: clientIp,
     // If Redis is unreachable, requests pass. Sign-in lockouts live in PostgreSQL and still apply.
     passOnStoreError: true,
-    store: new RedisStore({
-      prefix: `rl:${name}:`,
-      sendCommand: (cmd: string, ...args: string[]) => redis.call(cmd, ...args) as Promise<RedisReply>,
+    ...(redis && {
+      store: new RedisStore({
+        prefix: `rl:${name}:`,
+        sendCommand: (cmd: string, ...args: string[]) => redis!.call(cmd, ...args) as Promise<RedisReply>,
+      }),
     }),
     handler: (_req, _res, next) =>
       next(new AppError(429, "RATE_LIMITED", "Too many requests. Wait a few minutes and try again.")),

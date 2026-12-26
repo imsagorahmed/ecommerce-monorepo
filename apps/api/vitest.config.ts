@@ -13,7 +13,8 @@ export default defineConfig({
       NODE_ENV: "test",
       DATABASE_URL: url,
       DIRECT_DATABASE_URL: url,
-      REDIS_URL: process.env.TEST_REDIS_URL ?? "redis://localhost:6379/15",
+      // TEST_REDIS_URL=none runs everything without Redis.
+      ...(process.env.TEST_REDIS_URL !== "none" && { REDIS_URL: process.env.TEST_REDIS_URL ?? "redis://localhost:6379/15" }),
       WEB_URL: "http://shop.test",
       JWT_ACCESS_SECRET: "test-access-secret-0123456789abcdef0123",
       CSRF_SECRET: "test-csrf-secret-0123456789abcdef012345",

@@ -42,14 +42,19 @@ const denyKey = (sessionId: string) => `denied-session:${sessionId}`;
 /** Makes a signed-out session's access token useless right away instead of after 15 minutes. */
 export async function denySession(sessionId: string) {
   await redis
-    .set(denyKey(sessionId), "1", "EX", env.ACCESS_TOKEN_MINUTES * 60)
+    ?.set(denyKey(sessionId), "1", "EX", env.ACCESS_TOKEN_MINUTES * 60)
     .catch((err: unknown) => logger.error({ err }, "could not deny session"));
 }
-const isDenied = (sessionId: string) =>
-  redis.exists(denyKey(sessionId)).then(
+/** The database knows too: a session whose refresh tokens are all revoked is over. */
+const isOver = async (tokenFamily: string) =>
+  (await db.refreshToken.findFirst({ where: { tokenFamily, revokedAt: null }, select: { id: true } })) === null;
+const isDenied = async (sessionId: string) => {
+  if (!redis) return isOver(sessionId);
+  return redis.exists(denyKey(sessionId)).then(
     (n) => n === 1,
-    () => false,
+    () => isOver(sessionId),
   );
+};
 
 export const requireAuth: RequestHandler = async (req, _res, next) => {
   const token = /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(req.get("authorization") ?? "")?.[1];

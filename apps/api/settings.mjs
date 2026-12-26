@@ -1,10 +1,20 @@
 import { hkdfSync } from "node:crypto";
 
-/** A separate secret for each purpose, all worked out from one APP_SECRET. */
+/**
+ * What the secrets are worked out from: APP_SECRET, or failing that the database password, which
+ * the host made at random and which already guards everything. Changing either signs everyone out.
+ */
+function rootSecret(env) {
+  if (env.APP_SECRET) return env.APP_SECRET.length >= 32 ? env.APP_SECRET : undefined;
+  const password = URL.parse(env.DATABASE_URL ?? "")?.password ?? "";
+  return password.length >= 12 ? password : undefined;
+}
+
+/** A separate secret for each purpose, all worked out from one. */
 export function secretFor(name, env = process.env) {
   if (env[name]) return env[name];
-  if (!env.APP_SECRET || env.APP_SECRET.length < 32) return undefined;
-  return Buffer.from(hkdfSync("sha256", env.APP_SECRET, "shop", name, 32)).toString("base64url");
+  const root = rootSecret(env);
+  return root && Buffer.from(hkdfSync("sha256", root, "shop", name, 32)).toString("base64url");
 }
 
 /** On Netlify the API and website share one address and one short list of settings. Fills in the rest. */
