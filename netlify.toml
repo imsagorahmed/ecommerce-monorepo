@@ -1,4 +1,3 @@
-# In Netlify set "Package directory" to apps/web and leave "Base directory" empty.
 [build]
   # Builds everything, then updates the tables and does first-time setup. Safe to repeat on every deploy.
   command = "pnpm turbo build --filter=@repo/web && pnpm db:deploy && pnpm db:seed"
@@ -16,4 +15,8 @@
   command = "pnpm turbo build --filter=@repo/web"
 
 [functions]
+  directory = "apps/web/netlify/functions"
   node_bundler = "nft"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

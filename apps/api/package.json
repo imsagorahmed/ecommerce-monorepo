@@ -49,6 +49,10 @@
     "vitest": "^5.1.2"
   },
   "exports": {
-    "./netlify": "./dist/netlify.js"
+    "./netlify": "./dist/netlify.js",
+    "./settings": {
+      "types": "./settings.d.mts",
+      "default": "./settings.mjs"
+    }
   }
 }

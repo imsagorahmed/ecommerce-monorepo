@@ -1,8 +1,8 @@
+import { fillSettings } from "@repo/api/settings";
+
 let api;
 const load = () => {
-  // The API and website share one address and one set of settings here.
-  process.env.WEB_URL ??= process.env.SITE_URL;
-  process.env.NODE_ENV ??= "production";
+  fillSettings();
   process.env.REQUIRE_PROXY_SECRET ??= "true";
   process.env.DATABASE_POOL_MAX ??= "3";
   return (api ??= import("@repo/api/netlify"));

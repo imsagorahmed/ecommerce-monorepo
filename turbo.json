@@ -17,7 +17,8 @@
       "env": [
         "API_URL",
         "PROXY_SECRET",
-        "SITE_URL"
+        "SITE_URL",
+        "APP_SECRET"
       ]
     },
     "typecheck": {

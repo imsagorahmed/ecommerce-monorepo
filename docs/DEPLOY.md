@@ -13,10 +13,7 @@ Netlify runs free projects in Ohio, USA. **Put the database and Redis there too.
 
 ## 1. Database: Neon
 
-Create a project in **AWS US East 2 (Ohio)**. Press **Connect** and copy two addresses:
-
-- with **Connection pooling** on: `DATABASE_URL`
-- with it off: `DIRECT_DATABASE_URL`
+Create a project in **AWS US East 2 (Ohio)**. Press **Connect**, keep **Connection pooling** on, and copy the address: `DATABASE_URL`.
 
 ## 2. Redis: Upstash
 
@@ -39,27 +36,22 @@ git push -u origin main
 ## 4. Netlify
 
 1. **Add new project > Import an existing project**, and pick the repository.
-2. Set **Package directory** to `apps/web`. Leave **Base directory** empty.
+2. Leave the build settings as they are; `netlify.toml` sets them.
 3. Choose the project name. It becomes the address: `https://YOUR-NAME.netlify.app`.
 4. Add these environment variables:
 
    | Name | Value |
    | --- | --- |
    | `SITE_URL` | `https://YOUR-NAME.netlify.app` |
-   | `DATABASE_URL`, `DIRECT_DATABASE_URL` | from step 1 |
-   | `REDIS_URL` | from step 2 |
-   | `JWT_ACCESS_SECRET`, `CSRF_SECRET`, `PROXY_SECRET` | three different random values, see below |
    | `CLIENT_IP_HEADER` | `x-nf-client-connection-ip` |
+   | `DATABASE_URL` | the pooled address from step 1 |
+   | `REDIS_URL` | from step 2 |
+   | `APP_SECRET` | at least 40 random letters and numbers. Keep it private; changing it signs everyone out |
    | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | your admin sign-in. At least 10 characters with upper case, lower case and a number |
 
-   Run this three times to make the random values:
-
-   ```bash
-   node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
-   ```
-
 5. Deploy. The first deploy creates the tables, your admin account and the sample products.
-6. Open the site, sign in and go to `/admin`. Then delete `SEED_ADMIN_PASSWORD` from Netlify; it's only used once.
+6. New projects may be visible to your team only. Under **Project configuration > Access & security > Visitor access**, make the site public.
+7. Open the site, sign in and go to `/admin`. Then delete `SEED_ADMIN_PASSWORD` from Netlify; it's only used once.
 
 If sign-in says "Request blocked", `SITE_URL` doesn't exactly match the site's address.
 

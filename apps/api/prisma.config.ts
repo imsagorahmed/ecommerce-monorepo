@@ -1,7 +1,9 @@
 import { existsSync } from "node:fs";
 import { defineConfig } from "prisma/config";
+import { fillSettings } from "./settings.mjs";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
+if (process.env.NETLIFY) fillSettings();
 
 export default defineConfig({
   schema: "prisma/schema.prisma",

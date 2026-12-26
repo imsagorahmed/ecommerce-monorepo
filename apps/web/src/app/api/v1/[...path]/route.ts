@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import type { ApiErrorBody } from "@repo/shared";
-import { apiUrl } from "@/lib/api-url";
+import { apiUrl, proxySecret } from "@/lib/api-url";
 
 /**
  * Passes browser requests on to the API. Keeping both on one address means the refresh
@@ -33,7 +33,7 @@ async function forward(req: NextRequest) {
   });
   if (cookies.length) headers.set("cookie", cookies.join("; "));
   headers.set("x-client-ip", visitorAddress(req));
-  headers.set("x-proxy-secret", process.env.PROXY_SECRET ?? "");
+  headers.set("x-proxy-secret", proxySecret());
 
   let body: ArrayBuffer | undefined;
   if (req.method !== "GET" && req.method !== "HEAD") {

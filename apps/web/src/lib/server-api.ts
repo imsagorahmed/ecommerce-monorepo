@@ -1,12 +1,12 @@
 import "server-only";
 import type { ApiPage } from "@repo/shared";
 import { notFound } from "next/navigation";
-import { apiUrl } from "./api-url";
+import { apiUrl, proxySecret } from "./api-url";
 
 /** Reads public data while rendering a page. Kept for 30 seconds between visitors. */
 export async function serverApi<T>(path: string): Promise<T> {
   const res = await fetch(`${apiUrl()}/api/v1${path}`, {
-    headers: { "x-proxy-secret": process.env.PROXY_SECRET ?? "" },
+    headers: { "x-proxy-secret": proxySecret() },
     next: { revalidate: 30 },
     signal: AbortSignal.timeout(25_000),
   });
@@ -16,7 +16,7 @@ export async function serverApi<T>(path: string): Promise<T> {
 }
 export async function serverPage<T>(path: string): Promise<ApiPage<T> | null> {
   const res = await fetch(`${apiUrl()}/api/v1${path}`, {
-    headers: { "x-proxy-secret": process.env.PROXY_SECRET ?? "" },
+    headers: { "x-proxy-secret": proxySecret() },
     next: { revalidate: 30 },
     signal: AbortSignal.timeout(25_000),
   });
