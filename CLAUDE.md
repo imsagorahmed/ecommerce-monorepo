@@ -65,7 +65,7 @@ Done: storefront, cart, checkout, accounts, admin, security, tests, CI. 42 API t
 
 - **Spec cut off**: the owner's original brief ended mid-sentence at "NEVER trust prices". Ask for the rest before designing new checkout features.
 - **Online payment**: only cash on delivery works. SSLCommerz or bKash need the owner's choice and a merchant account.
-- **Email**: `EMAIL_PROVIDER=brevo` is written but never tested. Until it's set up, new customers can't confirm their accounts.
+- **Email**: works through Brevo since 27 December 2026 (a password-reset email was delivered). The API key expires 27 December 2027. The sender is a Gmail address, which Brevo swaps for one of its own, so emails may land in spam; move to the shop's own domain before real customers.
 - **Product pictures** are added by web address. There is no upload.
 - Replace the store name, sample products, coupons and delivery fee.
 - Before real customers: Redis (Upstash), database backups, a paid hosting plan, legal pages and an independent security review.
