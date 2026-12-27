@@ -5,10 +5,10 @@ import { Providers } from "@/components/providers";
 import { siteUrl } from "@/lib/server-api";
 import "./globals.css";
 
-const description = "Handloom clothes, jute bags, lamps and tableware from makers across Bangladesh. Cash on delivery nationwide.";
+const description = "Men's shirts, T-shirts, polos, pants, panjabis and winter jackets. Cash on delivery anywhere in Bangladesh.";
 export const generateMetadata = (): Metadata => ({
   metadataBase: new URL(siteUrl()),
-  title: { default: `${STORE_NAME}: everyday things, made in Bangladesh`, template: `%s | ${STORE_NAME}` },
+  title: { default: `${STORE_NAME}: men's clothing in Bangladesh`, template: `%s | ${STORE_NAME}` },
   description,
   openGraph: { siteName: STORE_NAME, type: "website", locale: "en_BD", description },
 });

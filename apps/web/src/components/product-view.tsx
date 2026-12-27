@@ -40,12 +40,12 @@ export function ProductView({ product: p }: { product: ProductDetailDto }) {
           <div className="flex gap-3 lg:w-20 lg:flex-col" role="group" aria-label="Product pictures">
             {images.map((im, i) => (
               <button key={im.url} type="button" onClick={() => setShown(i)} aria-label={`Show picture ${i + 1}: ${im.alt}`} aria-pressed={im === image} className={cn("w-16 border-2 lg:w-20", im === image ? "border-ink" : "border-transparent hover:border-line")}>
-                <img src={im.url} alt="" className="aspect-[4/5] w-full object-cover" />
+                <img src={im.url} alt="" className="aspect-[3/4] w-full object-cover" />
               </button>
             ))}
           </div>
         )}
-        <img src={image.url} alt={image.alt} width={800} height={1000} fetchPriority="high" className="aspect-[4/5] min-w-0 grow bg-wash object-cover" />
+        <img src={image.url} alt={image.alt} width={900} height={1200} fetchPriority="high" className="aspect-[3/4] min-w-0 grow bg-wash object-cover" />
       </div>
       <div className="md:sticky md:top-28 md:self-start">
         <h1 className="text-4xl sm:text-5xl">{p.name}</h1>

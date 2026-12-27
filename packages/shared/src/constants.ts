@@ -1,5 +1,5 @@
-/** Placeholder brand. Change the store name here and it updates everywhere. */
-export const STORE_NAME = "Moyna";
+/** Change the store name here and it updates everywhere. */
+export const STORE_NAME = "TopRich";
 export const CURRENCY = "BDT";
 export const COUNTRY = "BD";
 

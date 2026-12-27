@@ -12,10 +12,10 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@repo/api": "workspace:*",
-    "@fontsource-variable/anek-latin": "^5.2.0",
+    "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource/hind-siliguri": "^5.2.0",
     "@hookform/resolvers": "^7.0.29",
+    "@repo/api": "workspace:*",
     "@repo/shared": "workspace:*",
     "@tanstack/react-query": "^5.108.10",
     "class-variance-authority": "^0.7.1",

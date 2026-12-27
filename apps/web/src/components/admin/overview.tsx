@@ -125,7 +125,7 @@ function SalesChart({ daily }: { daily: AnalyticsDto["daily"] }) {
         <div className="absolute inset-y-0 right-20 left-0 flex items-end">
           {daily.map((d, i) => (
             <div key={d.date} className="flex h-full flex-1 items-end px-px" onPointerEnter={() => setAt(i)} onPointerDown={() => setAt(i)}>
-              <div className={`mx-auto w-full max-w-6 rounded-t-[3px] ${at === i ? "bg-ink" : "bg-indigo"}`} style={{ height: d.revenue ? `max(3px, ${(d.revenue / nice) * 100}%)` : 0 }} />
+              <div className={`mx-auto w-full max-w-6 rounded-t-[3px] ${at === i ? "bg-ink" : "bg-brand"}`} style={{ height: d.revenue ? `max(3px, ${(d.revenue / nice) * 100}%)` : 0 }} />
             </div>
           ))}
         </div>

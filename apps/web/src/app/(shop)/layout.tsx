@@ -16,11 +16,11 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <main id="main" className="grow">
         {children}
       </main>
-      <footer className="mt-24 bg-ink text-white">
+      <footer className="mt-24 bg-brand text-white">
         <div className="wrap grid gap-10 py-14 sm:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <p className="font-display text-2xl font-bold">{STORE_NAME}</p>
-            <p className="mt-2 max-w-sm text-white/80">Pay in cash when your order arrives. Delivery is ৳80 anywhere in Bangladesh, and free from ৳3,000.</p>
+            <p className="sewn inline-block bg-white px-6 py-2.5 font-display text-2xl leading-none font-bold tracking-tight text-ink [font-stretch:122%]">{STORE_NAME}</p>
+            <p className="mt-5 max-w-sm text-white/80">Pay in cash when your order arrives. Delivery is ৳80 anywhere in Bangladesh, and free from ৳3,000.</p>
           </div>
           <nav aria-label="Shop" className="grid content-start gap-2">
             <h2 className="mb-1 text-lg">Shop</h2>

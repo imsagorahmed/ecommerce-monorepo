@@ -31,11 +31,10 @@ export function Header({ categories }: { categories: CategoryDto[] }) {
   const { data: cart } = useCart();
   const count = cart?.lines.reduce((n, l) => n + l.quantity, 0) ?? 0;
   return (
-    <header className="sticky top-0 z-30 border-b-2 bg-white">
-      <div className="gamcha selvedge" aria-hidden />
-      <div className="wrap flex h-[4.5rem] items-center gap-2 md:gap-8">
+    <header className="sticky top-0 z-30 border-b bg-white">
+      <div className="wrap flex h-[4.75rem] items-center gap-2 lg:gap-9">
         <Dialog>
-          <DialogTrigger className={`${iconButton} -ml-2 md:hidden`} aria-label="Menu">
+          <DialogTrigger className={`${iconButton} -ml-2 lg:hidden`} aria-label="Menu">
             <Menu />
           </DialogTrigger>
           <DialogContent side="left" title="Shop">
@@ -50,20 +49,23 @@ export function Header({ categories }: { categories: CategoryDto[] }) {
             </nav>
           </DialogContent>
         </Dialog>
-        <Link href="/" className="font-display text-[1.75rem] font-extrabold tracking-tight [font-stretch:120%]">
+        <Link href="/" className="sewn bg-ink px-5 py-2 font-display text-xl leading-none font-bold tracking-tight text-white [font-stretch:122%]">
           {STORE_NAME}
         </Link>
-        <nav aria-label="Categories" className="hidden items-center gap-6 text-lg md:flex">
+        <nav aria-label="Categories" className="hidden items-center gap-6 lg:flex">
           {categories.map((c) => (
             <Link key={c.id} href={`/products?category=${c.slug}`} className="link decoration-transparent">
               {c.name}
             </Link>
           ))}
+          <Link href="/products?onSale=true" className="link text-red decoration-transparent">
+            Sale
+          </Link>
         </nav>
-        <SearchBox className="ml-auto hidden w-64 lg:block xl:w-80" />
-        <div className="ml-auto flex lg:ml-0">
+        <SearchBox className="ml-auto hidden w-56 xl:block 2xl:w-72" />
+        <div className="ml-auto flex xl:ml-0">
           <Dialog>
-            <DialogTrigger className={`${iconButton} lg:hidden`} aria-label="Search">
+            <DialogTrigger className={`${iconButton} xl:hidden`} aria-label="Search">
               <Search />
             </DialogTrigger>
             <DialogContent title="Search" className="min-h-80">

@@ -25,30 +25,30 @@ async function signIn(page: Page, who: { email: string; password: string }, next
 
 test("search suggests, filters narrow, and the address bar keeps the state", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("searchbox", { name: "Search products" }).fill("lantrn");
-  await expect(page.getByRole("search").getByRole("link", { name: /Hurricane lantern/ })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search products" }).fill("flanel");
+  await expect(page.getByRole("search").getByRole("link", { name: /Yellow check flannel shirt/ })).toBeVisible();
   await page.getByRole("searchbox").press("Enter");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Results for “lantrn”");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Results for “flanel”");
 
   await page.goto("/products");
-  await page.getByLabel("Highest price in taka").fill("600");
-  await expect(page).toHaveURL(/maxPrice=60000/);
-  await page.getByRole("button", { name: /^Table/ }).click();
-  await expect(page).toHaveURL(/category=table/);
-  await expect(page).toHaveURL(/maxPrice=60000/);
+  await page.getByLabel("Highest price in taka").fill("1200");
+  await expect(page).toHaveURL(/maxPrice=120000/);
+  await page.getByRole("button", { name: /^Polos/ }).click();
+  await expect(page).toHaveURL(/category=polos/);
+  await expect(page).toHaveURL(/maxPrice=120000/);
   await expect(page.getByRole("article")).toHaveCount(2);
   await page.goBack();
-  await expect(page).not.toHaveURL(/category=table/);
-  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page).not.toHaveURL(/category=polos/);
+  await expect(page.getByRole("article")).toHaveCount(5);
 });
 
 test("a guest cart survives sign-in and becomes an order that can be cancelled", async ({ page }) => {
-  await page.goto("/products/gamcha-check-shirt");
-  await page.getByRole("button", { name: "Red", exact: true }).click();
+  await page.goto("/products/long-sleeve-oxford-shirt");
+  await page.getByRole("button", { name: "Teal", exact: true }).click();
   await page.getByRole("button", { name: "M", exact: true }).click();
   await page.getByRole("button", { name: "Add to cart" }).click();
   const cart = page.getByRole("dialog", { name: "Your cart" });
-  await expect(cart.getByText("Red, M")).toBeVisible();
+  await expect(cart.getByText("Teal, M")).toBeVisible();
   await cart.getByRole("button", { name: "One more" }).click();
   await expect(cart.getByText("৳2,980").first()).toBeVisible();
 
@@ -58,7 +58,7 @@ test("a guest cart survives sign-in and becomes an order that can be cancelled",
   await page.getByLabel("Password").fill(SHOPPER.password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL("/checkout");
-  await expect(page.getByText("Red, M, Qty 2")).toBeVisible();
+  await expect(page.getByText("Teal, M, Qty 2")).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("guest-cart"))).toContain('"items":[]');
 
   await page.getByLabel("Coupon code").fill("taka200");
@@ -127,7 +127,7 @@ test("the sign-in page never sends people to another site", async ({ page }) => 
   await page.getByLabel("Email").fill(SHOPPER.email);
   await page.getByLabel("Password").fill(SHOPPER.password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Everyday things, made in Bangladesh");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shirts, panjabis and winter jackets for men");
   expect(new URL(page.url()).hostname).toBe("localhost");
 });
 
@@ -148,7 +148,7 @@ test("an admin adds a product, sells it, and moves the order along", async ({ pa
   await expect(page.getByLabel("Web address")).toHaveValue(`test-lamp-${id}`);
   await page.getByLabel("Description").fill("A lamp made by the end-to-end test. </script><b>hi</b>");
   await page.getByLabel("Price in taka").fill("499.50");
-  await page.getByLabel("Picture address").fill("/products/desk-lamp-indigo.svg");
+  await page.getByLabel("Picture address").fill("/products/check-shirt-indigo.svg");
   await page.getByLabel("What it shows").fill("A desk lamp");
   await page.getByLabel("SKU, row 1").fill(`t-${id}`);
   await page.getByLabel("Stock, row 1").fill("3");

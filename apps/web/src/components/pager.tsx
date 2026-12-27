@@ -22,7 +22,7 @@ export function Pager({ meta, basePath, query }: { meta: PageMeta; basePath: str
       {near.map((p, i) => (
         <span key={p} className="flex items-center gap-1">
           {i > 0 && p - near[i - 1]! > 1 && <span aria-hidden>…</span>}
-          <Link href={href(p)} aria-label={`Page ${p}`} aria-current={p === meta.page ? "page" : undefined} className={cn(box, p === meta.page ? "bg-indigo text-white" : "hover:bg-wash")}>
+          <Link href={href(p)} aria-label={`Page ${p}`} aria-current={p === meta.page ? "page" : undefined} className={cn(box, p === meta.page ? "bg-brand text-white" : "hover:bg-wash")}>
             {p}
           </Link>
         </span>

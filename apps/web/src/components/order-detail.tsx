@@ -59,7 +59,7 @@ export function OrderDetail({ order, children }: { order: OrderDetailDto; childr
           <ol className="mt-3 ml-1.5 border-l-2">
             {order.events.map((e, i) => (
               <li key={`${e.status}${e.createdAt}`} className="relative pb-4 pl-5 last:pb-0">
-                <span className={`absolute top-1.5 -left-[7px] size-3 rounded-full ${i === order.events.length - 1 ? "bg-indigo" : "bg-line"}`} aria-hidden />
+                <span className={`absolute top-1.5 -left-[7px] size-3 rounded-full ${i === order.events.length - 1 ? "bg-brand" : "bg-line"}`} aria-hidden />
                 <span className="font-medium">{statusName[e.status]}</span>
                 <span className="block text-soft">{formatDateTime(e.createdAt)}</span>
                 {e.note && <span className="block">{e.note}</span>}

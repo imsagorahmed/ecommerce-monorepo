@@ -1,6 +1,6 @@
-# Moyna shop: guide for Claude Code
+# TopRich shop: guide for Claude Code
 
-E-commerce platform for Bangladesh. pnpm workspaces + Turborepo. "Moyna" is a placeholder brand (`STORE_NAME` in `packages/shared/src/constants.ts`).
+Online menswear shop for Bangladesh, called TopRich (`STORE_NAME` in `packages/shared/src/constants.ts`). pnpm workspaces + Turborepo.
 The owner is not a developer: explain in plain language, give exact steps, and do the technical work yourself.
 
 This repository is **public**. Never commit passwords, connection strings, tokens or `.env` files, and never ask the owner to paste them into chat.
@@ -46,7 +46,8 @@ First-time setup, including `.env` files and the `shop_test` database, is in `RE
 - On Netlify, `apps/api/settings.mjs` works out the JWT, CSRF and proxy secrets from `APP_SECRET`, or from the database password if that isn't set.
 - Redis is optional. Without it nothing is cached and rate limits are counted per server.
 - Sample reviews and orders are never created in production.
-- Look and feel: gamcha-check cloth, indigo on white, Anek Latin and Hind Siliguri. No rounded cards, shadows or gradients.
+- Look and feel: menswear, photos first. Black on white with bottle green, Archivo in a wide cut, square corners. The one ornament is the sewn collar label (`.sewn`) on the logo and homepage headline. The owner's reference is richmanbd.com for structure and mood only: never copy its photos, logo, names or text.
+- The catalog is sample data with free Unsplash photos, hotlinked. `prisma/seed.ts` removed the first homeware samples; `RETIRED` can go once that has been deployed. The `check-shirt-*.svg` files stay because an early order shows one.
 
 ## Status on 27 December 2026
 
@@ -67,5 +68,5 @@ Done: storefront, cart, checkout, accounts, admin, security, tests, CI. 42 API t
 - **Online payment**: only cash on delivery works. SSLCommerz or bKash need the owner's choice and a merchant account.
 - **Email**: works through Brevo since 27 December 2026 (a password-reset email was delivered). The API key expires 27 December 2027. The sender is a Gmail address, which Brevo swaps for one of its own, so emails may land in spam; move to the shop's own domain before real customers.
 - **Product pictures** are added by web address. There is no upload.
-- Replace the store name, sample products, coupons and delivery fee.
+- Replace the sample products and stock photos with real ones, and check coupons and the delivery fee.
 - Before real customers: Redis (Upstash), database backups, a paid hosting plan, legal pages and an independent security review.

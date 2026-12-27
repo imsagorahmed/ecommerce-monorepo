@@ -30,7 +30,7 @@ export function Field({ label, error, hint, className, children }: Props) {
 export function Check({ label, className, ...props }: React.ComponentProps<"input"> & { label: React.ReactNode }) {
   return (
     <label className={cn("flex cursor-pointer items-center gap-2.5 py-1", className)}>
-      <input type="checkbox" className="size-[1.15rem] shrink-0 accent-indigo" {...props} />
+      <input type="checkbox" className="size-[1.15rem] shrink-0 accent-brand" {...props} />
       <span>{label}</span>
     </label>
   );

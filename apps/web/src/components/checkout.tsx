@@ -83,8 +83,8 @@ function CheckoutForm() {
               <>
                 <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-labelledby="where">
                   {addresses.map((a) => (
-                    <label key={a.id} className="flex cursor-pointer gap-3 rounded-[var(--radius)] border-2 p-4 has-checked:border-indigo has-checked:bg-wash">
-                      <input type="radio" name="address" className="mt-1.5 size-4 accent-indigo" checked={a.id === addressId} onChange={() => setPicked(a.id)} />
+                    <label key={a.id} className="flex cursor-pointer gap-3 rounded-[var(--radius)] border-2 p-4 has-checked:border-brand has-checked:bg-wash">
+                      <input type="radio" name="address" className="mt-1.5 size-4 accent-brand" checked={a.id === addressId} onChange={() => setPicked(a.id)} />
                       <AddressLines a={a} />
                     </label>
                   ))}
@@ -100,7 +100,7 @@ function CheckoutForm() {
           <h2 id="pay" className="text-2xl">
             How will you pay?
           </h2>
-          <div className="mt-5 rounded-[var(--radius)] border-2 border-indigo bg-wash p-4">
+          <div className="mt-5 rounded-[var(--radius)] border-2 border-brand bg-wash p-4">
             <p className="font-medium">Cash on delivery</p>
             <p className="text-soft">Hand {formatMoney(cart.total)} to the courier when your order arrives.</p>
           </div>

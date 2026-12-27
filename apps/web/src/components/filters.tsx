@@ -34,7 +34,7 @@ export function Filters({ categories }: { categories: CategoryDto[] }) {
       <fieldset>
         <legend className={legend}>Category</legend>
         {[{ slug: null, name: "Everything", productCount: null }, ...categories].map((c) => (
-          <button key={c.name} type="button" className={cn(pick, active === c.slug && "font-semibold text-indigo")} aria-pressed={active === c.slug} onClick={() => set({ category: c.slug })}>
+          <button key={c.name} type="button" className={cn(pick, active === c.slug && "font-semibold text-brand")} aria-pressed={active === c.slug} onClick={() => set({ category: c.slug })}>
             {c.name} {c.productCount !== null && <span className="font-normal text-soft">({c.productCount})</span>}
           </button>
         ))}
@@ -44,7 +44,7 @@ export function Filters({ categories }: { categories: CategoryDto[] }) {
         <legend className={legend}>Rating</legend>
         {[["4", "4 stars and up"], ["3", "3 stars and up"], ["", "Any rating"]].map(([v, label]) => (
           <label key={v} className="flex cursor-pointer items-center gap-2.5 py-1">
-            <input type="radio" name="rating" className="size-[1.1rem] accent-indigo" checked={(params.get("minRating") ?? "") === v} onChange={() => set({ minRating: v || null })} />
+            <input type="radio" name="rating" className="size-[1.1rem] accent-brand" checked={(params.get("minRating") ?? "") === v} onChange={() => set({ minRating: v || null })} />
             {label}
           </label>
         ))}

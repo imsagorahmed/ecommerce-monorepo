@@ -76,7 +76,7 @@ function Nav({ superAdmin, inSheet }: { superAdmin: boolean; inSheet?: boolean }
         {all.map(([href, label, Icon]) => {
           const active = href === "/admin" ? path === href : path.startsWith(href);
           const link = (
-            <Link href={href} aria-current={active ? "page" : undefined} className={cn("flex items-center gap-3 rounded-[var(--radius)] px-3 py-2.5", active ? "bg-indigo text-white" : "hover:bg-line/50")}>
+            <Link href={href} aria-current={active ? "page" : undefined} className={cn("flex items-center gap-3 rounded-[var(--radius)] px-3 py-2.5", active ? "bg-brand text-white" : "hover:bg-line/50")}>
               <Icon className="size-5" /> {label}
             </Link>
           );

@@ -1,7 +1,7 @@
-# Moyna: an e-commerce monorepo
+# TopRich: an online menswear shop
 
 A complete shop: storefront, checkout, customer accounts and an admin area.
-"Moyna" is a placeholder name. Change `STORE_NAME` in `packages/shared/src/constants.ts` and it updates everywhere.
+The shop name is `STORE_NAME` in `packages/shared/src/constants.ts`; change it there and it updates everywhere.
 
 | Folder | What it is |
 | --- | --- |
@@ -63,4 +63,4 @@ Emails aren't sent locally; they're printed in the terminal, links included.
 - The database must run in UTC. The first migration sets this and the API checks it on start.
 - Product pictures are web addresses. To upload files instead, add storage such as Cloudinary or Cloudflare R2.
 - Delivery fees are in `packages/shared/src/constants.ts`.
-- `apps/web/scripts/make-art.mjs` draws the sample pictures.
+- Sample photos are free stock photos loaded from Unsplash. Replace them with photos of the real products before selling. The homepage ones are in `apps/web/src/app/(shop)/page.tsx`.
