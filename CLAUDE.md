@@ -47,15 +47,16 @@ First-time setup, including `.env` files and the `shop_test` database, is in `RE
 - Redis is optional. Without it nothing is cached and rate limits are counted per server.
 - Sample reviews and orders are never created in production.
 - Look and feel: menswear, photos first. Black on white with bottle green, Archivo in a wide cut, square corners. The one ornament is the sewn collar label (`.sewn`) on the logo and homepage headline. The owner's reference is richmanbd.com for structure and mood only: never copy its photos, logo, names or text.
-- The catalog is sample data with free Unsplash photos, hotlinked. `prisma/seed.ts` removed the first homeware samples; `RETIRED` can go once that has been deployed. The `check-shirt-*.svg` files stay because an early order shows one.
+- The catalog is sample data with free Unsplash photos, hotlinked. `RETIRED` in `prisma/seed.ts` lists the first homeware samples, which it removes on deploy. The `check-shirt-*.svg` files stay because an early order shows one.
 
 ## Status on 27 December 2026
 
 Done: storefront, cart, checkout, accounts, admin, security, tests, CI. 42 API tests and 9 browser tests pass, and a trial with Netlify's build tool worked.
 
-**Live since 27 December 2026** at https://moyna-shop.netlify.app (Netlify project `moyna-shop`, Neon database `moyna-shop` in Ohio). The owner agreed to make it public.
+**Live since 27 December 2026** at https://toprich.netlify.app (Netlify project `toprich`, first called `moyna-shop`; Neon database `moyna-shop` in Ohio). The owner agreed to make it public.
 
 - Checked live: home, product list, product page, guest cart, and that checkout and `/admin` ask for sign-in. Not checked live: signing in, placing an order.
+- If the address changes, update `SITE_URL` in Netlify and deploy again, or sign-in is refused.
 - **The site must stay public.** The website calls the API over the site's own address, so Netlify's team-only or password lock answers those calls with 401 and every page says "The shop didn't answer".
 - Pushing to GitHub does not deploy; deploys are uploaded by hand. Deploy from a clean clone so local `.env` files aren't uploaded.
 - The Netlify team also hosts other live sites on a free plan with a monthly credit limit. Keep production deploys few, and don't touch the other projects.
