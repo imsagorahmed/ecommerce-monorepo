@@ -52,12 +52,12 @@ First-time setup, including `.env` files and the `shop_test` database, is in `RE
 
 Done: storefront, cart, checkout, accounts, admin, security, tests, CI. 42 API tests and 9 browser tests pass, and a trial with Netlify's build tool worked.
 
-**Not live yet.** The Netlify project `moyna-shop` and a Neon database `moyna-shop` (Ohio) exist. Nothing has been deployed.
+**Live since 27 December 2026** at https://moyna-shop.netlify.app (Netlify project `moyna-shop`, Neon database `moyna-shop` in Ohio). The owner agreed to make it public.
 
-1. The owner adds `DATABASE_URL` (Neon, pooled), `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in Netlify. `SITE_URL` and `CLIENT_IP_HEADER` are set.
-2. Deploy. `netlify.toml` builds, creates the tables and adds the admin and sample products.
-3. Ask the owner before making the site public. New projects there are visible to the team only.
-4. The Netlify team also hosts other live sites on a free plan with a monthly credit limit. Keep production deploys few, and don't touch the other projects.
+- Checked live: home, product list, product page, guest cart, and that checkout and `/admin` ask for sign-in. Not checked live: signing in, placing an order.
+- **The site must stay public.** The website calls the API over the site's own address, so Netlify's team-only or password lock answers those calls with 401 and every page says "The shop didn't answer".
+- Pushing to GitHub does not deploy; deploys are uploaded by hand. Deploy from a clean clone so local `.env` files aren't uploaded.
+- The Netlify team also hosts other live sites on a free plan with a monthly credit limit. Keep production deploys few, and don't touch the other projects.
 
 `docs/DEPLOY.md` has the full guide.
 

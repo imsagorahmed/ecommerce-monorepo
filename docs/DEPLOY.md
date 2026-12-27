@@ -52,7 +52,7 @@ git push -u origin main
    | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | your admin sign-in. At least 10 characters with upper case, lower case and a number |
 
 5. Deploy. The first deploy creates the tables, your admin account and the sample products.
-6. New projects may be visible to your team only. Under **Project configuration > Access & security > Visitor access**, make the site public.
+6. New projects may be visible to your team only, and the shop can't work that way: the lock also stops the website from reaching its own API ("The shop didn't answer"). Under **Project configuration > Access & security > Visitor access**, make the site public.
 7. Open the site, sign in and go to `/admin`. Then delete `SEED_ADMIN_PASSWORD` from Netlify; it's only used once.
 
 If sign-in says "Request blocked", `SITE_URL` doesn't exactly match the site's address.
